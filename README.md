@@ -46,7 +46,7 @@ The NVIDIA device plugin is what makes `nvidia.com/gpu` show up as a resource, s
 
 ## Turning a GPU on and off
 
-Nothing runs on the GPU group by default. To start a node, raise the desired size (the `scale_gpu_up_command` output has an example) or set `gpu_desired_size` and apply. To test it:
+Nothing runs on the GPU group by default. To start a node, raise the desired size (the `scale_gpu_up_command` output prints the full command with the node group name filled in) or set `gpu_desired_size` and apply. To test it:
 
 ```
 kubectl apply -f k8s/gpu-test.yaml

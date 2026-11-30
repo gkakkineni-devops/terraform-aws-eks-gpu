@@ -4,6 +4,7 @@ Newest first. Dates are when the change landed on main.
 
 ## 2026-11
 
+- Nov 30: The `scale_gpu_up_command` output now fills in the real GPU node group name instead of a placeholder. Checked with terraform validate in CI only, since nothing is applied.
 - Nov 23: Added `backend.tf.example`, an S3 backend with state locking that stays off unless you copy it.
 - Nov 18: README got an "If something doesn't work" section.
 - Nov 14: README got a "What I'd do next" section.

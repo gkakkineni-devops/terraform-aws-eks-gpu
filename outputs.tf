@@ -9,6 +9,6 @@ output "kubeconfig_command" {
 }
 
 output "scale_gpu_up_command" {
-  description = "Example of turning a GPU node on"
-  value       = "aws eks update-nodegroup-config --region ${var.region} --cluster-name ${module.eks.cluster_name} --nodegroup-name <gpu node group name> --scaling-config minSize=0,maxSize=${var.gpu_max_size},desiredSize=1"
+  description = "Turns one GPU node on, using the real node group name"
+  value       = "aws eks update-nodegroup-config --region ${var.region} --cluster-name ${module.eks.cluster_name} --nodegroup-name ${element(split(":", module.eks.eks_managed_node_groups["gpu"].node_group_id), 1)} --scaling-config minSize=0,maxSize=${var.gpu_max_size},desiredSize=1"
 }
