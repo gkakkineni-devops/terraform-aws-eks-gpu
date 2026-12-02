@@ -39,7 +39,7 @@ Then:
 
 ```
 $(terraform output -raw kubeconfig_command)
-kubectl apply -f https://raw.githubusercontent.com/NVIDIA/k8s-device-plugin/v0.17.0/deployments/static/nvidia-device-plugin.yml
+kubectl apply -f https://raw.githubusercontent.com/NVIDIA/k8s-device-plugin/v0.20.2/deployments/static/nvidia-device-plugin.yml
 ```
 
 The NVIDIA device plugin is what makes `nvidia.com/gpu` show up as a resource, so the cluster needs it. I left it out of Terraform on purpose to keep this to infrastructure only.

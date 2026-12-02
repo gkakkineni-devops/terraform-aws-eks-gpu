@@ -2,6 +2,10 @@
 
 Newest first. Dates are when the change landed on main.
 
+## 2026-12
+
+- Dec 2: The README now installs NVIDIA device plugin v0.20.2 (was v0.17.0). The manifest path and its GPU toleration are the same; not tried on a real cluster, like the rest of the stack.
+
 ## 2026-11
 
 - Nov 30: The `scale_gpu_up_command` output now fills in the real GPU node group name instead of a placeholder. Checked with terraform validate in CI only, since nothing is applied.
