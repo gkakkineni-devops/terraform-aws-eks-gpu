@@ -4,6 +4,7 @@ Newest first. Dates are when the change landed on main.
 
 ## 2026-12
 
+- Dec 4: The README's Cost section now shows what the idle pieces cost per hour and per month, from us-east-2 list prices. These are estimates, not a bill from a real run.
 - Dec 2: The README now installs NVIDIA device plugin v0.20.2 (was v0.17.0). The manifest path and its GPU toleration are the same; not tried on a real cluster, like the rest of the stack.
 
 ## 2026-11

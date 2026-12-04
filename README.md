@@ -67,7 +67,17 @@ State is a local file by default. `backend.tf.example` shows how to keep it in S
 
 ## Cost
 
-The pieces that bill while idle: the EKS control plane, the NAT gateway and the two system nodes. The GPU group costs nothing at 0. Run `terraform destroy` when you finish experimenting.
+The GPU group costs nothing at 0, but the cluster around it still bills while idle. These are rough on-demand list prices for us-east-2, checked on December 4, 2026, over a 730 hour month:
+
+| Idle piece | Per hour | Per month |
+|---|---|---|
+| EKS control plane (version in standard support) | $0.10 | $73 |
+| Two t3.medium system nodes | $0.083 | $61 |
+| NAT gateway | $0.045 | $33 |
+| Public IPv4 address on the NAT gateway | $0.005 | $4 |
+| **Total** | **$0.23** | **about $170** |
+
+That leaves out node disks, NAT data processing ($0.045 per GB), logs, the encryption key and tax, so the real bill will be somewhat higher. A cluster left on a version in extended support pays $0.60 an hour for the control plane instead of $0.10. Prices change, so check the [EKS](https://aws.amazon.com/eks/pricing/), [VPC](https://aws.amazon.com/vpc/pricing/) and [EC2](https://aws.amazon.com/ec2/pricing/on-demand/) pricing pages, and run `terraform destroy` when you finish experimenting.
 
 ## If something doesn't work
 
