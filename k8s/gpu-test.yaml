@@ -18,7 +18,7 @@ spec:
       effect: NoSchedule
   containers:
     - name: cuda
-      image: nvidia/cuda:12.4.1-base-ubuntu22.04
+      image: nvidia/cuda:12.9.2-base-ubuntu22.04
       command: ["nvidia-smi"]
       securityContext:
         allowPrivilegeEscalation: false
