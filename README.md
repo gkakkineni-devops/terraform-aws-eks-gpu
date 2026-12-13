@@ -92,7 +92,7 @@ Since I haven't applied this to a real account, these are the places I'd look fi
 
 ## CI
 
-Each push runs `terraform fmt -check`, `terraform init` and `validate`, tflint, a Trivy config scan, and a kubeconform check on the test pod.
+Each push runs `terraform fmt -check`, `terraform init` and `validate`, tflint (the recommended rules, plus required descriptions on variables and outputs and snake_case names), a Trivy config scan, and a kubeconform check on the test pod.
 
 ## Scan exceptions
 
