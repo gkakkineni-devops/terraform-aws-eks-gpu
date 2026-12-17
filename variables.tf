@@ -65,4 +65,9 @@ variable "gpu_desired_size" {
   description = "How many GPU nodes to start with. 0 means no GPU cost until you scale up."
   type        = number
   default     = 0
+
+  validation {
+    condition     = var.gpu_desired_size <= var.gpu_max_size
+    error_message = "gpu_desired_size can't be bigger than gpu_max_size."
+  }
 }

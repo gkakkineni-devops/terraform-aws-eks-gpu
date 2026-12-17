@@ -4,6 +4,7 @@ Newest first. Dates are when the change landed on main.
 
 ## 2026-12
 
+- Dec 17: `plan` now stops early with a clear message when `gpu_desired_size` is bigger than `gpu_max_size`, instead of waiting for EKS to reject it. A validation that reads another variable needs Terraform 1.9, so `required_version` went from 1.6.0 to 1.9.0 (CI already runs 1.16.7).
 - Dec 13: tflint now also fails on a variable or output with no description and on names that aren't snake_case. The recommended preset leaves those three rules off.
 - Dec 10: CI now checks the GPU test pod with kubeconform v0.8.0 (was v0.6.7), the same version the canary repo uses.
 - Dec 6: `k8s/gpu-test.yaml` now uses the `nvidia/cuda:12.9.2-base-ubuntu22.04` image (was 12.4.1). Still CUDA 12, so it matches the driver on the GPU nodes the same way; not run on a real GPU node, like the rest of the stack.
