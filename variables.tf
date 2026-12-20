@@ -14,6 +14,11 @@ variable "kubernetes_version" {
   description = "EKS Kubernetes version"
   type        = string
   default     = "1.35"
+
+  validation {
+    condition     = can(regex("^1\\.[0-9]{2}$", var.kubernetes_version))
+    error_message = "Use major.minor like 1.35. EKS does not take a patch number such as 1.35.1."
+  }
 }
 
 variable "vpc_cidr" {

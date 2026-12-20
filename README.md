@@ -59,7 +59,7 @@ The node group is tagged so a cluster autoscaler could manage it, but I haven't 
 
 ## Kubernetes version
 
-The default is 1.35. EKS charges extra for versions that have left standard support, and old versions are retired on a schedule, so check the [EKS version calendar](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html) and update `kubernetes_version` before you apply.
+The default is 1.35. EKS charges extra for versions that have left standard support, and old versions are retired on a schedule, so check the [EKS version calendar](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html) and update `kubernetes_version` before you apply. Give it as major.minor, like `1.35`; a patch number is rejected when you run `plan`.
 
 ## Remote state
 

@@ -4,6 +4,7 @@ Newest first. Dates are when the change landed on main.
 
 ## 2026-12
 
+- Dec 20: `kubernetes_version` is now checked on `plan`. It must look like `1.35` (major.minor); a value with a patch number, like `1.35.1`, fails right away instead of at the EKS API.
 - Dec 17: `plan` now stops early with a clear message when `gpu_desired_size` is bigger than `gpu_max_size`, instead of waiting for EKS to reject it. A validation that reads another variable needs Terraform 1.9, so `required_version` went from 1.6.0 to 1.9.0 (CI already runs 1.16.7).
 - Dec 13: tflint now also fails on a variable or output with no description and on names that aren't snake_case. The recommended preset leaves those three rules off.
 - Dec 10: CI now checks the GPU test pod with kubeconform v0.8.0 (was v0.6.7), the same version the canary repo uses.
