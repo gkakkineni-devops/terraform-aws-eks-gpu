@@ -64,6 +64,11 @@ variable "gpu_max_size" {
   description = "Most GPU nodes the group may ever run"
   type        = number
   default     = 2
+
+  validation {
+    condition     = var.gpu_max_size >= 1
+    error_message = "gpu_max_size must be at least 1."
+  }
 }
 
 variable "gpu_desired_size" {
@@ -72,7 +77,7 @@ variable "gpu_desired_size" {
   default     = 0
 
   validation {
-    condition     = var.gpu_desired_size <= var.gpu_max_size
-    error_message = "gpu_desired_size can't be bigger than gpu_max_size."
+    condition     = var.gpu_desired_size >= 0 && var.gpu_desired_size <= var.gpu_max_size
+    error_message = "gpu_desired_size must be between 0 and gpu_max_size."
   }
 }
