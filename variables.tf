@@ -46,12 +46,22 @@ variable "system_instance_types" {
   description = "Instance types for the small always-on node group"
   type        = list(string)
   default     = ["t3.medium"]
+
+  validation {
+    condition     = length(var.system_instance_types) > 0
+    error_message = "Give at least one instance type for system nodes."
+  }
 }
 
 variable "gpu_instance_types" {
   description = "Instance types for the GPU node group"
   type        = list(string)
   default     = ["g5.xlarge"]
+
+  validation {
+    condition     = length(var.gpu_instance_types) > 0
+    error_message = "Give at least one instance type for gpu nodes."
+  }
 }
 
 variable "gpu_capacity_type" {

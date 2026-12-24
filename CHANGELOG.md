@@ -4,6 +4,7 @@ Newest first. Dates are when the change landed on main.
 
 ## 2026-12
 
+- Dec 24: `system_instance_types` and `gpu_instance_types` can't be an empty list any more. An empty list now fails on `plan` with a clear message instead of at the EKS API.
 - Dec 24: `vpc_cidr` is now checked on `plan`. It must be a valid CIDR with a prefix from /16 to /20, because the private and public subnets are cut from it and a smaller block leaves them too small.
 - Dec 22: `gpu_max_size` must be at least 1 and `gpu_desired_size` can't be negative. Both now fail on `plan` with a clear message instead of at the EKS API.
 - Dec 20: `kubernetes_version` is now checked on `plan`. It must look like `1.35` (major.minor); a value with a patch number, like `1.35.1`, fails right away instead of at the EKS API.
