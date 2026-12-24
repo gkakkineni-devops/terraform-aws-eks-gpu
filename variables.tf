@@ -25,6 +25,11 @@ variable "vpc_cidr" {
   description = "CIDR block for the VPC"
   type        = string
   default     = "10.20.0.0/16"
+
+  validation {
+    condition     = can(cidrhost(var.vpc_cidr, 0)) && can(regex("/(1[6-9]|20)$", var.vpc_cidr))
+    error_message = "Give a valid CIDR with a prefix from /16 to /20, like 10.20.0.0/16. The subnets are cut from it, and anything smaller leaves them too small for EKS."
+  }
 }
 
 variable "api_allowed_cidrs" {
