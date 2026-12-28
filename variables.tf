@@ -8,6 +8,11 @@ variable "name" {
   description = "Name used for the cluster and everything around it"
   type        = string
   default     = "gpu-lab"
+
+  validation {
+    condition     = can(regex("^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$", var.name))
+    error_message = "Use 1 to 100 letters, numbers, hyphens or underscores, starting with a letter or number. That is what EKS accepts for a cluster name."
+  }
 }
 
 variable "kubernetes_version" {
