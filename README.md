@@ -53,7 +53,7 @@ kubectl apply -f k8s/gpu-test.yaml
 kubectl logs gpu-test
 ```
 
-You should see the `nvidia-smi` table. Scale the group back to 0 when you're done.
+You should see the `nvidia-smi` table. Scale the group back to 0 when you're done; the `scale_gpu_down_command` output prints that command.
 
 The node group is tagged so a cluster autoscaler could manage it, but I haven't included one. Karpenter would be the next step.
 
